@@ -1,0 +1,189 @@
+/* ---------------- RESET & BASE ---------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: white;
+  text-align: center;
+}
+
+/* ---------------- TITLE ---------------- */
+.title {
+  padding: 30px 0;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* ---------------- COURSE CARDS ---------------- */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 240px;
+  height: 180px;
+  border-radius: 20px;
+  padding: 30px 20px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+.card a {
+  display: inline-block;
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.9);
+  color: black;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.card a:hover {
+  transform: scale(1.05);
+}
+
+/* Card colors */
+.card.html { background: linear-gradient(135deg, #f97316, #fb923c); }
+.card.css  { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+.card.js   { background: linear-gradient(135deg, #facc15, #fde047); color: black; }
+.card.react   { background: linear-gradient(135deg, #3d2bdb, #8d0559); color: black; }
+
+/* ---------------- VIDEO PLAYER ---------------- */
+.player-container {
+  position: relative;
+  width: 700px;
+  max-width: 95%;
+  margin: 30px auto;
+}
+
+video {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ---------------- ARROWS ---------------- */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 42px;
+  cursor: pointer;
+  user-select: none;
+  color: rgba(29, 221, 70, 0.705);
+}
+
+.arrow:hover {
+  color: rgb(212, 11, 135);
+}
+
+.arrow.left { left: -55px; }
+.arrow.right { right: -55px; }
+
+/* ---------------- PROGRESS BAR ---------------- */
+.progress-bar {
+  width: 700px;
+  max-width: 95%;
+  height: 12px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px auto 5px;
+}
+
+#fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transition: width 0.4s ease;
+}
+
+#text {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.back-btn,
+.next-btn,
+.cert-btn {
+  display: inline-block;
+  margin: 15px 8px;
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-btn {
+  background: white;
+  color: black;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #152ae2, #1c989e);
+  color: white;
+  animation: float 2s infinite;
+}
+
+.next-btn:hover {
+  transform: translateX(6px) scale(1.05);
+}
+
+.cert-btn {
+  background: gray;
+  color: white;
+  pointer-events: none;
+}
+
+.cert-btn:not(.disabled) {
+  background: linear-gradient(135deg, gold, orange);
+  color: black;
+  pointer-events: auto;
+  animation: pulse 1.2s infinite;
+}
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---------------- MOBILE VIEW ---------------- */
+@media (max-width: 600px) {
+  .arrow {
+    font-size: 32px;
+  }
+  .arrow.left { left: 10px; }
+  .arrow.right { right: 10px; }
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

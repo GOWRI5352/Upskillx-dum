@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Development</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <style>
+     /* Navbar */
+
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+          background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color:white;
+        }
+        nav{
+            width:100%;
+            padding:20px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+        }
+        nav .btn{
+            background:white;
+            color:#272ef3;
+            padding:8px 20px;
+            border-radius:20px;
+            text-decoration:none;
+            font-weight:600;
+        }
+  </style>
+
+
+<!-- Navbar -->
+    <nav>
+        <h2>UpSkillX</h2>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <a href="#" class="btn">Log In</a>
+         <a href="#" class="btn">Sign Up</a>
+    </nav>
+
+
+
+<h1 class="title">Web Development</h1>
+
+<div class="card-container">
+
+  <div class="card html">
+    <h2>HTML</h2>
+    <a href="html.html">Watch Video</a>
+  </div>
+
+  <div class="card css">
+    <h2>CSS</h2>
+    <a href="css.html">Watch Video</a>
+  </div>
+
+  <div class="card js">
+    <h2>JavaScript</h2>
+    <a href="js.html">Watch Video</a>
+  </div>
+
+  <div class="card react">
+    <h2>React Js</h2>
+    <a href="react.html">Watch Video</a>
+  </div>
+
+</div>
+</body>
+</html>

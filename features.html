@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UpSkillX - Online Learning Platform</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6E72FC,#ad91ff,#ffb5e8);
+    color:white;
+}
+
+/* Navbar */
+nav{
+    padding:20px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:white;
+}
+.btn{
+    background:white;
+    color:#6E72FC;
+    padding:8px 20px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Hero */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px;
+}
+.hero-text{
+    max-width:45%;
+}
+.hero-text h1{
+    font-size:45px;
+}
+.hero-img img{
+    width:420px;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding-bottom:60px;
+}
+.card{
+    background:white;
+    color:black;
+    width:300px;
+    padding:25px;
+    border-radius:20px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* FEATURES PAGE */
+#featuresPage{
+    display:none;
+    padding:60px 80px;
+}
+.feature-box{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+.back-btn{
+    display:inline-block;
+    margin-bottom:30px;
+    background:#ffb72f;
+    color:white;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+
+<nav>
+    <h2>UpSkillX</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+    <div>
+        <a class="btn">Log In</a>
+        <a class="btn">Sign Up</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Online learning platform</h1>
+        <p>Build skills with AI support, quizzes & certificates.</p>
+        <a class="btn">Explore Courses</a>
+    </div>
+    <div class="hero-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/906/906343.png">
+    </div>
+</section>
+
+<div class="cards">
+    <div class="card">
+        <h3>Daily Motivation</h3>
+        <p>Boost your learning mindset daily.</p>
+    </div>
+
+    <div class="card">
+        <h3>Interactive Quizzes</h3>
+        <p>Instant feedback based learning.</p>
+    </div>
+
+    <!-- FEATURES CARD -->
+    <div class="card" onclick="openFeatures()">
+        <h3>Features</h3>
+        <p>See all powerful features of UpSkillX.</p>
+    </div>
+</div>
+
+</div>
+
+<!-- FEATURES PAGE (SAME FILE) -->
+<div id="featuresPage">
+
+<a class="back-btn" onclick="goBack()">⬅ Back</a>
+
+<h1>UpSkillX Features</h1>
+<br>
+
+<div class="feature-box">
+    <h3>🤖 Smart AI Assistance</h3>
+    <p>24/7 AI chatbot to clear doubts instantly.</p>
+</div>
+
+<div class="feature-box">
+    <h3>📊 Progress Tracking</h3>
+    <p>Track your learning performance in real time.</p>
+</div>
+
+<div class="feature-box">
+    <h3>📝 Interactive Quizzes</h3>
+    <p>Test your knowledge with instant feedback.</p>
+</div>
+
+<div class="feature-box">
+    <h3>🎓 Certificates</h3>
+    <p>Earn certificates after course completion.</p>
+</div>
+
+</div>
+
+<script>
+function openFeatures(){
+    document.getElementById("mainPage").style.display="none";
+    document.getElementById("featuresPage").style.display="block";
+}
+function goBack(){
+    document.getElementById("featuresPage").style.display="none";
+    document.getElementById("mainPage").style.display="block";
+}
+</script>
+
+</body>
+</html>

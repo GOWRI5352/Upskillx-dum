@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>JavaScript</h1>
+
+<div class="player-container">
+  <div class="arrow left" onclick="goBack()">&#10094;</div>
+
+  <video id="video" controls>
+    <source src="video/js.mp4" type="video/mp4">
+  </video>
+
+  <div class="arrow right" onclick="goNext()">&#10095;</div>
+</div>
+
+<div class="progress-bar">
+  <div id="fill"></div>
+</div>
+
+<p id="text">Progress: 0%</p>
+
+<script>
+const v = document.getElementById("video");
+const f = document.getElementById("fill");
+const t = document.getElementById("text");
+
+// load saved progress
+let saved = localStorage.getItem("js_progress");
+if (saved) {
+  f.style.width = saved + "%";
+  t.innerText = "Progress: " + saved + "%";
+}
+
+// update progress
+v.addEventListener("timeupdate", () => {
+  let p = Math.floor((v.currentTime / v.duration) * 100);
+  let s = Math.floor(p / 25) * 25;
+
+  f.style.width = s + "%";
+  t.innerText = "Progress: " + s + "%";
+
+  localStorage.setItem("js_progress", s);
+  if (s === 100) localStorage.setItem("js", "done");
+});
+
+// navigation
+function goNext() {
+  window.location.href = "react.html";
+}
+function goBack() {
+  window.location.href = "css.html";
+}
+</script>
+
+</body>
+</html>

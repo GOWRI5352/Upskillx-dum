@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MongoDB</title>
+  <link rel="stylesheet" href="MongoDb.css">
+</head>
+<body>
+
+<h1 class="title">MongoDB</h1>
+
+<!-- VIDEO PLAYER -->
+<div class="player-container">
+  <video id="player" controls>
+    <source src="video/MongoDb/ep1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- MODULE CARD -->
+<div class="module">
+
+  <div class="module-header">
+    <h2>MODULE 1</h2>
+    <h1>MongoDB Basics</h1>
+    <p>50m | 10 Chapters</p>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="topic" onclick="playVideo('ep1.mp4', this)">
+  <span class="icon play">▶</span>
+  <span class="text">What is No SQL</span>
+  <a class="download" onclick="downloadVideo(event, 'ep1.mp4')">⬇</a>
+</div>
+
+
+  <div class="topic" onclick="playVideo('ep2.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">MongoDB Compass & MongoSH Setup</span>
+    <a class="download" onclick="downloadVideo(event, 'ep2.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep3.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Inserting Documents</span>
+    <a class="download" onclick="downloadVideo(event, 'ep3.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep4.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Find, Sort, and Limit Functions</span>
+    <a class="download" onclick="downloadVideo(event, 'ep4.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep5.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Upsert Function & Sync</span>
+    <a class="download" onclick="downloadVideo(event, 'ep5.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep6.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Comparison Operators & Delete Functions</span>
+    <a class="download" onclick="downloadVideo(event, 'ep6.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep7.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Logical Operators</span>
+    <a class="download" onclick="downloadVideo(event, 'ep7.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep8.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Aggregation Pipelines</span>
+    <a class="download" onclick="downloadVideo(event, 'ep8.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep9.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Lookup and Validation</span>
+    <a class="download" onclick="downloadVideo(event, 'ep9.mp4')">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep10.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Indexing & Atlas</span>
+    <a class="download" onclick="downloadVideo(event, 'ep10.mp4')">⬇</a>
+  </div>
+
+</div> <!-- MODULE END -->
+
+<!-- NEXT / BACK BUTTONS -->
+<div class="nav-buttons">
+  <a href="react.html" class="nav-btn back">⬅ Back</a>
+  <a href="express.html" class="nav-btn next">Next ➡</a>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const player = document.getElementById("player");
+const topics = document.querySelectorAll(".topic");
+
+let currentTopic = null;
+let currentIndex = 0;
+
+// play video
+function playVideo(file, element) {
+  currentTopic = element;
+  currentIndex = [...topics].indexOf(element);
+
+  player.src = "video/mongodb/" + file;
+  player.play();
+
+  topics.forEach(t => t.classList.remove("active"));
+  element.classList.add("active");
+}
+
+// green tick after video ends
+player.addEventListener("ended", () => {
+  if (currentTopic) {
+    const icon = currentTopic.querySelector(".icon");
+    icon.classList.remove("play");
+    icon.classList.add("done");
+    icon.innerHTML = "✔";
+  }
+});
+
+// download video (straight download, no play)
+function downloadVideo(e, file) {
+  e.stopPropagation(); // ✅ prevent topic click
+  const a = document.createElement("a");
+  a.href = "video/mongodb/" + file;
+  a.download = file;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+
+// NEXT video
+function goNext() {
+  if (currentIndex < topics.length - 1) {
+    topics[currentIndex + 1].click();
+  }
+}
+
+// BACK video
+function goBack() {
+  if (currentIndex > 0) {
+    topics[currentIndex - 1].click();
+  }
+}
+</script>
+
+</body>
+</html>

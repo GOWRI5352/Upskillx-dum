@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React JS</title>
+  <link rel="stylesheet" href="MongoDb.css">
+</head>
+<body>
+
+<h1 class="title">React JS</h1>
+
+<!-- VIDEO PLAYER -->
+<div class="player-container">
+  <video id="player" controls>
+    <source src="video/MongoDb/ep1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- MODULE -->
+<div class="module">
+
+  <div class="module-header">
+    <h2>MODULE 1</h2>
+    <h1>React Basics</h1>
+    <p>45m | 6 Chapters</p>
+  </div>
+
+
+
+
+  <!-- TOPICS -->
+  <div class="topic" onclick="playVideo('ep1.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">What is No SQL</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep2.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">MongoDb Compass & MongoSH Environment Setup</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep3.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Inserting Documents</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep4.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Find Project, sort and limit funtions</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep5.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Upsert Funtion and Sinc </span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep6.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Comparision Operator & Delete Funcions</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep7.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Logical Operators</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep8.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Aggregaion Pipelines</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep9.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Lookup and Validation</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+  <div class="topic" onclick="playVideo('ep10.mp4', this)">
+    <span class="icon play">▶</span>
+    <span class="text">Indexing & Atlas</span>
+    <a class="download" onclick="downloadVideo(event)">⬇</a>
+  </div>
+
+</div>  <!-- NEXT / BACK BUTTONS (Back to JS replace) -->
+<div class="nav-buttons">
+  <div>
+    <a href="react.html">
+      <button class="nav-btn back">⬅ Back</button>
+    </a>
+  </div>
+
+  <div>
+   <a href="express.html"> <button class="nav-btn next">Next ➡</button></a>
+  </div>
+</div>
+
+
+
+<!-- SCRIPT -->
+<script>
+const player = document.getElementById("player");
+const topics = document.querySelectorAll(".topic");
+
+let currentTopic = null;
+let currentIndex = 0;
+
+// play video
+function playVideo(file, element) {
+  currentTopic = element;
+  currentIndex = [...topics].indexOf(element);
+
+  player.src = "video/react/" + file;
+  player.play();
+
+  topics.forEach(t => t.classList.remove("active"));
+  element.classList.add("active");
+}
+
+// green tick after full watch
+player.addEventListener("ended", () => {
+  if (currentTopic) {
+    const icon = currentTopic.querySelector(".icon");
+    icon.classList.remove("play");
+    icon.classList.add("done");
+    icon.innerHTML = "✔";
+  }
+});
+
+// NEXT
+function goNext() {
+  if (currentIndex < topics.length - 1) {
+    topics[currentIndex + 1].click();
+  }
+}
+
+// BACK
+function goBack() {
+  if (currentIndex > 0) {
+    topics[currentIndex - 1].click();
+  }
+}
+
+// download
+function downloadVideo(e) {
+  e.stopPropagation();
+  if (!player.src) return;
+
+  const a = document.createElement("a");
+  a.href = player.src;
+  a.download = player.src.split("/").pop();
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #2563eb, #7c3aed, #22c55e);
+  background-size: 300% 300%;
+  animation: bgMove 8s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.title {
+  text-align: center;
+  color: white;
+  margin: 20px 0 10px;
+  font-size: 32px;
+}
+
+/* ---------- VIDEO ---------- */
+.player-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+video {
+  width: 90%;
+  max-width: 750px;
+  border-radius: 18px;
+  background: black;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ---------- MODULE CARD ---------- */
+.module {
+  width: 90%;
+  max-width: 750px;
+  margin: 30px auto 0;   /* IMPORTANT */
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff, #eef4ff);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  animation: cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- HEADER ---------- */
+.module-header h2 {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.module-header h1 {
+  font-size: 26px;
+}
+
+.module-header p {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* ---------- TOPICS ---------- */
+.topic {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  border-top: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.topic:hover {
+  background: #f1f5ff;
+  transform: translateX(4px);
+}
+
+.topic.active {
+  background: #e0ecff;
+}
+
+.text {
+  flex: 1;
+  margin-left: 12px;
+  font-weight: 500;
+}
+
+/* ---------- ICONS ---------- */
+.icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon.play {
+  border: 2px solid #2563eb;
+  color: #2563eb;
+}
+
+.icon.done {
+  background: #22c55e;
+  color: white;
+}
+
+/* ---------- DOWNLOAD ---------- */
+.download {
+  font-size: 20px;
+  color: #2563eb;
+  padding: 6px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.download:hover {
+  background: #dbeafe;
+  transform: scale(1.2);
+}
+
+/* ---------- NAV BUTTONS (VELIYA KEELA) ---------- */
+.nav-buttons {
+  width: 90%;
+  max-width: 750px;
+  margin: 20px auto 40px; /* card ku velila keela */
+  display: flex;
+  gap: 18px;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  transition: 0.35s;
+}
+
+.nav-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+.nav-btn.back {
+  background: linear-gradient(135deg, #64748b, #334155);
+}
+
+/* ---------- BACK LINK ---------- */
+.back-btn {
+  display: block;
+  text-align: center;
+  margin: 30px;
+  color: white;
+  font-weight: bold;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+  video,
+  .module {
+    width: 95%;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
+.nav-buttons {
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;
+  gap: 20px;                 /* space between buttons */
+  margin-top: 25px;
+}
+.nav-buttons div {
+  display: flex;
+}
+
+.nav-btn {
+  min-width: 130px;
+}
+

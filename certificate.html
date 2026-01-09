@@ -1,0 +1,11 @@
+<input id="nameInput" placeholder="Enter your name">
+<button onclick="gen()">Generate</button>
+
+<h2 id="out"></h2>
+
+<script>
+function gen() {
+  let name = document.getElementById("nameInput").value;
+  document.getElementById("out").innerText = name.toUpperCase();
+}
+</script>
